@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>DocToPDF — Document workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#convert" aria-label="DocToPDF home"><span class="brand-mark">D</span><span><strong>DocToPDF</strong><small>Document workspace</small></span></a>
+      <p class="nav-label">Workspace</p>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#convert" data-page="convert"><span>▣</span>Convert documents</a>
+        <a href="#pdf-editor" data-page="pdf-editor"><span>✎</span>PDF editor</a>
+        <a href="#ocr" data-page="ocr"><span>◉</span>OCR scanner</a>
+      </nav>
+      <div class="privacy"><strong>Privacy</strong><br>Conversions run on this server. OCR processing uses Tesseract. Do not upload confidential documents unless authorized.</div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">DocToPDF <b>/</b> <strong id="pageTitle">Convert documents</strong></div><span class="status-dot"><i></i> Local workspace</span></header>
+
+      <main class="main">
+        <section class="page active" id="page-convert">
+          <div class="page-heading"><div><h1>Convert documents to PDF</h1><p>Preserve original pagination, line spacing, fonts, and page margins.</p></div></div>
+          <section class="panel">
+            <h2>Upload a document</h2><p>LibreOffice uses the document's existing layout and page settings during conversion.</p>
+            <div class="dropzone" id="convertDropzone" tabindex="0" role="button" aria-label="Choose a document"><input id="convertFile" type="file" accept=".doc,.docx,.txt" hidden><span class="upload-icon">⇧</span><strong>Drop DOC, DOCX, or TXT here</strong><span>or click to browse · maximum 100 MB</span></div>
+            <div id="convertSelection" class="selection hidden"></div>
+            <div class="actions"><button class="primary" id="convertButton" disabled>Convert to PDF</button><span id="convertStatus" class="status" aria-live="polite"></span></div>
+          </section>
+          <section class="panel info-panel"><div><h2>Layout fidelity</h2><p>Original margins, paragraph spacing, page breaks, headers, and footers are handled through LibreOffice.</p></div><div><h2>Supported files</h2><p>Legacy DOC, modern DOCX, and plain TXT files.</p></div></section>
+        </section>
+
+        <section class="page" id="page-pdf-editor">
+          <div class="page-heading"><div><h1>PDF editor</h1><p>Add text, highlight areas, review pages, and download the edited PDF.</p></div></div>
+          <section class="panel">
+            <div class="editor-toolbar"><div><input id="pdfFile" type="file" accept="application/pdf,.pdf"><span id="pdfStatus" class="status"></span></div><div class="toolbar-actions"><button class="secondary small" id="prevPage">←</button><span id="pageCount">No PDF</span><button class="secondary small" id="nextPage">→</button><button class="primary small" id="downloadPdf" disabled>Download PDF</button></div></div>
+            <div class="editor-workbench"><aside class="toolbox"><button class="tool active" data-tool="text">T<br><span>Text</span></button><button class="tool" data-tool="highlight">▤<br><span>Highlight</span></button><button class="tool" data-tool="note">●<br><span>Marker</span></button><button class="tool" data-tool="erase">⌫<br><span>Erase</span></button></aside><div class="canvas-wrap" id="canvasWrap"><div class="empty-editor">Choose or drop a PDF to begin</div><canvas id="pdfCanvas" class="hidden"></canvas><div id="annotationLayer" class="annotation-layer hidden"></div></div></aside></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-ocr">
+          <div class="page-heading"><div><h1>OCR scanner</h1><p>Extract selectable text from scanned PDFs and images.</p></div></div>
+          <section class="panel">
+            <div class="ocr-grid"><div><h2>Source</h2><div class="dropzone compact" id="ocrDropzone" tabindex="0" role="button"><input id="ocrFile" type="file" accept="image/*,.pdf,application/pdf" hidden><span class="upload-icon">◉</span><strong>Drop scanned PDF or image</strong><span>PNG, JPG, TIFF, or PDF</span></div><div class="field"><label for="ocrLanguage">Recognition language</label><select id="ocrLanguage"><option value="eng">English</option><option value="eng+hin">English + Hindi</option><option value="eng+tam">English + Tamil</option><option value="eng+deu">English + German</option><option value="eng+fra">English + French</option></select></div><button class="primary" id="runOcr" disabled>Run OCR</button><span id="ocrStatus" class="status"></span></div><div><h2>Extracted text</h2><textarea id="ocrText" class="ocr-output" placeholder="Extracted text appears here…"></textarea><div class="actions"><button class="secondary" id="copyOcr" disabled>Copy text</button><button class="secondary" id="downloadOcr" disabled>Download TXT</button></div></div></div>
+          </section>
+        </section>
+        <footer class="footer">DocToPDF · Layout-preserving conversion · PDF editing · OCR</footer>
+      </main>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
